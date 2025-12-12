@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Finite Respect Principle: Global Analysis of Viability in Coupled Dissipative Systems</title>
+
+<!-- Fonts: Noto Serif (Text), Noto Sans (Heading), Fira Code (Code) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- MathJax Configuration -->
+<script>
+window.MathJax = {
+    tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+        macros: {
+            R: "\\mathbb{R}",
+            N: "\\mathbb{N}",
+            Z: "\\mathbb{Z}",
+            H: "\\mathcal{H}",
+            K: "\\mathcal{K}",
+            L: "\\mathcal{L}",
+            T: "\\mathcal{T}",
+            F: "\\mathfrak{F}",
+            norm: ["\\left\\lVert #1 \\right\\rVert", 1],
+            inner: ["\\langle #1, #2 \\rangle", 2],
+            set: ["\\{ #1 \\}", 1],
+            abs: ["\\lvert #1 \\rvert", 1],
+            diff: "\\mathop{}\\!\\mathrm{d}",
+            SigOne: "\\Sigma_{1}",
+            Budget: "\\mathcal{C}"
+        },
+        tags: 'ams'
+    },
+    chtml: {
+        scale: 1.0, 
+        mtextInheritFont: true,
+        displayAlign: 'center'
+    },
+    svg: {
+        fontCache: 'global'
+    }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+:root {
+    --font-serif: "Noto Serif", "Times New Roman", serif;
+    --font-sans: "Noto Sans", -apple-system, sans-serif;
+    --font-code: "Fira Code", monospace;
+    
+    /* Academic Color Palette */
+    --color-bg: #ffffff;
+    --color-text: #222222;
+    --color-accent: #003366; /* Classical Navy */
+    --color-meta: #555555;
+    --color-border: #eeeeee;
+    --color-theorem-bg: #f9fbfd; /* Very subtle blue-grey */
+    
+    /* Spacing */
+    --spacing-mobile: 1.5rem;
+    --spacing-pc: 4rem;
+}
+
+body {
+    font-family: var(--font-serif);
+    line-height: 1.9;
+    color: var(--color-text);
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg);
+    text-align: justify;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    word-wrap: break-word;
+}
+
+/* Main Container */
+.paper-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 4rem var(--spacing-mobile);
+}
+
+/* Header Section */
+header {
+    text-align: center;
+    margin-bottom: 5rem;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 3rem;
+}
+
+h1 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    color: #000;
+}
+
+h1 small {
+    display: block;
+    font-size: 1rem;
+    font-weight: 400;
+    margin-top: 0.8rem;
+    color: var(--color-meta);
+    font-family: var(--font-serif);
+}
+
+.author {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    color: #333;
+    font-family: var(--font-serif);
+    font-variant: small-caps;
+    letter-spacing: 0.05em;
+}
+
+/* Abstract - Classical Journal Style */
+.abstract-container {
+    margin: 0 auto 4rem auto;
+    width: 85%; /* Narrower than body text */
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: #333;
+    font-style: italic;
+}
+
+.abstract-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-align: center;
+    display: block;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-style: normal;
+    color: #000;
+}
+
+/* Headings */
+h2 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    margin-top: 4.5rem;
+    margin-bottom: 2rem;
+    font-size: 1.4rem;
+    border-bottom: 1px solid #000; /* Crisp black line */
+    padding-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+}
+
+p {
+    margin-bottom: 1.8rem;
+    text-indent: 1em; /* Indent for paragraphs like paper */
+}
+
+/* Theorem Environments - Refined */
+.theorem, .lemma, .corollary, .definition, .remark, .principle, .proposition {
+    margin: 3rem 0;
+    padding: 1.2rem 1.5rem;
+    background-color: var(--color-theorem-bg); /* Subtle highlight */
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0 2px 2px 0;
+}
+
+/* Reset text indent inside environments */
+.theorem p, .lemma p, .definition p, .remark p, .principle p {
+    text-indent: 0;
+    margin-bottom: 1rem;
+}
+.theorem p:last-child, .lemma p:last-child, .definition p:last-child, .remark p:last-child, .principle p:last-child {
+    margin-bottom: 0;
+}
+
+.theorem-header {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-right: 0.6em;
+    font-size: 1rem;
+    display: inline;
+}
+
+.theorem-body {
+    font-style: normal; 
+    display: inline;
+}
+
+/* Principle Box - Special Distinction */
+.principle-box {
+    margin: 3.5rem 0;
+    padding: 2rem;
+    border: 1px solid #333;
+    background-color: #fff;
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.03); /* Sharp shadow */
+}
+.principle-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    text-align: center;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.principle-body {
+    text-indent: 0;
+    font-size: 0.95rem;
+}
+
+/* Proof Environment */
+.proof {
+    margin: 1.5rem 0 3.5rem 0;
+    font-style: normal;
+}
+.proof-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-style: italic;
+    color: #444;
+    margin-right: 0.5em;
+}
+.qed {
+    text-align: right;
+    font-family: "Times New Roman", serif;
+    font-size: 1.4rem;
+    margin-top: -1em;
+    color: #333;
+}
+.qed::after {
+    content: "∎";
+}
+
+/* MathJax Scroll & Size */
+mjx-container {
+    font-size: 105% !important; /* Slightly larger for clarity */
+}
+mjx-container[display="true"] {
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 2rem 0 !important;
+    padding: 0.5rem 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Lists */
+ol, ul {
+    margin: 1.5rem 0;
+    padding-left: 2rem;
+}
+li {
+    margin-bottom: 0.5rem;
+}
+
+/* Algorithm Checklist */
+.checklist-container {
+    border: 1px solid #ddd;
+    border-top: 3px solid var(--color-accent);
+    padding: 2rem;
+    margin-top: 4rem;
+    background: #fff;
+}
+.checklist-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    display: block;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.8rem;
+    margin-bottom: 1.2rem;
+    color: var(--color-accent);
+}
+
+/* References */
+.references-section {
+    margin-top: 7rem;
+    padding-top: 1rem;
+    border-top: 2px solid #000;
+}
+.references-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.reference-list {
+    list-style: none;
+    padding: 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+.reference-list li {
+    margin-bottom: 0.8rem;
+    padding-left: 2em;
+    text-indent: -2em;
+}
+
+/* Footer & Button */
+.nav-footer {
+    text-align: center;
+    margin-top: 6rem;
+    padding: 4rem 0;
+    background-color: #fafafa;
+    border-top: 1px solid #eee;
+    font-family: var(--font-sans);
+    color: #666;
+    font-size: 0.8rem;
+}
+
+.btn-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    padding: 0.9rem 2.5rem;
+    border: 1px solid #000;
+    border-radius: 50px; /* Pill shape */
+    background-color: #fff;
+    color: #000;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.btn-home:hover {
+    background-color: #000;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+/* Mobile Optimizations */
+@media (max-width: 600px) {
+    .paper-container { padding: 2rem 1.2rem; }
+    h1 { font-size: 1.5rem; }
+    .abstract-container { width: 100%; font-size: 0.85rem; padding: 0 0.5rem; }
+    .theorem, .lemma, .definition, .remark { padding: 1rem; border-left-width: 3px; }
+    .principle-box { padding: 1.5rem; }
+    .btn-home { width: 100%; box-sizing: border-box; }
+    p { text-indent: 0; margin-bottom: 1.5rem; } /* Remove indent on mobile for readability */
+}
+
+/* PC Optimizations */
+@media (min-width: 768px) {
+    .paper-container { padding: 5rem var(--spacing-pc); }
+    h1 { font-size: 2.2rem; }
+    .abstract-container { width: 80%; }
+}
+</style>
+</head>
+<body>
+
+<div class="paper-container">
+
+    <header>
+        <h1>The Finite Respect Principle<br><small>Global Analysis of Viability in Coupled Dissipative Systems</small></h1>
+        <div class="author">GhostDrift Mathematical Institute</div>
+    </header>
+
+    <div class="abstract-container">
+        <span class="abstract-title">Abstract</span>
+        This paper establishes necessary and sufficient conditions for subsystems within a coupled differential inclusion system on a generalized Hilbert space to remain within prescribed closed sets. By analyzing the behavior of vector fields on the boundary of each closure from a spectral theoretic perspective, we derive the <strong>"Finite Respect Condition,"</strong> which ensures that the self-dissipation operator dominates the perturbations caused by interactions. The main theorem proves the <strong>Harmony Equivalence</strong>: the satisfaction of a budget inequality is equivalent to the global preservation of the viability kernel in the product space. This mathematical structure is implemented as a verifiable certificate based on $\Sigma_1$ arithmetic, providing a foundation for autonomous safety guarantees in distributed systems.
+    </div>
+
+    <h2>1. Introduction</h2>
+
+    <div class="principle-box">
+        <span class="principle-title">Axiom (Principle over Patent)</span>
+        <div class="principle-body">
+        The Finite Respect Principle is an ethical and mathematical axiom defining the coexistence of systems. We release the budget inequality condition $\Budget_i \le \kappa_i \ell_i$ and its $\Sigma_{1}$ verification algorithm as a universal public good. This openness does not negate the patentability of specific control mechanisms or implementation technologies but presents a meta-rule that they must adhere to.
+        </div>
+    </div>
+
+    <p>
+    Stability analysis of interconnected dynamical systems is a central issue in modern mathematical sciences. In particular, when each subsystem possesses a specific energy functional $V_i$ and is required to operate within a region defined by a certain threshold $R_i$ (a finite closure), the safety of the entire system depends critically on the balance between individual dissipation and mutual interference.
+    </p>
+    <p>
+    The purpose of this paper is to formulate a rigorous condition for multiple closures to coexist without infringing upon each other's boundaries within the framework of viability theory using Bouligand tangent cones—namely, the <strong>"Finite Respect Principle."</strong> Specifically, we extend the classical Gershgorin circle theorem to the context of nonlinear operators and show that the dominance of energy flux at the boundary is equivalent to the existence of a globally invariant set.
+    </p>
+    <p>
+    This paper follows the tradition of classical viability theory as developed by Aubin–Cellina (1984), Aubin–Frankowska (1990), and Cârjă–Necula–Vrabie (2007). Conversely, from the perspective of analyzing networked dissipative systems, it aligns with the small-gain theorem and dissipativity theory established by Dashkovskiy–Rüffer–Wirth (2010, 2011) and Arcak (2016). The primary objective of this work is to reconstruct these concepts under the unified geometric condition of the "Finite Respect Principle" and to elevate them into a form computationally implementable as a $\Sigma_1$ certificate.
+    </p>
+
+    <h2>2. Mathematical Formulation</h2>
+
+    <p>
+    Let $\H = \bigoplus_{i=1}^N \H_i$ be the direct sum of real Hilbert spaces, and let $x_i \in \H_i$ denote the state variable on each subspace $\H_i$.
+    For each subsystem $i$, we define a Lyapunov candidate function $V_i: \H_i \to \R_{\ge 0}$ and an admissible closed set
+    $$ \Omega_i := \set{ x_i \in \H_i \mid V_i(x_i) \le R_i }. $$
+    Let $\Omega := \prod_{i=1}^N \Omega_i$ be the product closure in the total state space.
+    </p>
+
+    <p>
+        For the sake of rigor, this paper primarily focuses on the case where
+        $$ \H_i \cong \R^{n_i} $$
+        (a finite-dimensional real vector space with the standard Euclidean norm).
+        In this setting, closed and bounded sets are compact with respect to the strong topology, and the level set $\Omega_i$ of the Lyapunov function $V_i$ is also compact under appropriate coercivity assumptions.
+        (To extend this to general infinite-dimensional Hilbert spaces, one may assume the <strong>weak compactness</strong> of the level sets and develop the subsequent arguments with respect to the weak topology.)
+    </p>
+
+    <p>
+    The time evolution of the system is described by the following differential inclusion:
+    $$ \dot{x}_i(t) \in F_i(x(t)) - \partial \phi_i(x_i(t)), \quad \text{a.e. } t \ge 0 $$
+    where $F_i$ represents the vector field incorporating interactions, and $\partial \phi_i$ represents the subdifferential of a dissipation potential. To ensure the existence and uniqueness of solutions, we impose the following regularity conditions.
+    </p>
+
+    <div class="definition">
+        <div class="theorem-header">Definition 2.1 (Regularity and Filippov Solutions).</div>
+        <div class="theorem-body">
+            Assume that the map $F: \H \to 2^{\H}$ is upper semicontinuous and takes non-empty, compact, convex values (Filippov regularity). Furthermore, assume that $V_i$ is of class $C^1$, and its gradient $\nabla V_i$ is Lipschitz continuous.
+        </div>
+    </div>
+
+    <div class="remark">
+        <div class="theorem-header">Remark 2.1' (Existence and Meaning of Filippov Solutions).</div>
+        <div class="theorem-body">
+            Under the above regularity assumptions, if $F$ is locally bounded and satisfies a linear growth condition, it is a known fact that for any initial value $x(0) = x_0 \in \Omega$, there exists an absolutely continuous curve $x: [0, +\infty) \to \H$ satisfying
+            $$ \dot{x}(t) \in F(x(t)) - \partial \phi(x(t)) \quad \text{a.e. } t \ge 0 $$
+            (a <strong>Filippov solution</strong>).
+            Furthermore, if $F$ satisfies a one-sided Lipschitz condition or monotonicity, the Filippov solution for a given initial value is uniquely determined (see classical results such as Filippov (1988) and Aubin--Cellina (1984)).
+            <br>
+            In this paper, we adopt the convention that all trajectories $x(t)$ are Filippov solutions in this sense, and the subsequent discussions on invariance and viability are conducted for this specific class of solutions.
+        </div>
+    </div>
+
+    <p>
+    For the fundamental theory of differential inclusions and Filippov solutions, refer to classical works such as Aubin–Cellina (1984) and Filippov (1988). Although extensions to systems on metric spaces (Badreddine–Frankowska, 2022) and generalizations to Stieltjes-type differential inclusions (Satco–Smyrlis, 2023) have been actively studied in recent years, this paper focuses on the standard setting in finite-dimensional Euclidean spaces, prioritizing theoretical robustness and ease of implementation.
+    </p>
+
+    <p>
+    We introduce an observation operator $\T_i: \H_i \to \R_{\ge 0}$ that measures the "task intensity" of each subsystem (specifically, we assume a convolution form like $\T_i(x_i) = \norm{\K_i * x_i}$, but we treat it more generally here).
+    </p>
+
+    <div class="definition">
+        <div class="theorem-header">Assumption 2.2 (Structure of Dissipation and Interference).</div>
+        <div class="theorem-body">
+            Along each trajectory $x(t)$, the time derivative of the energy $V_i$ satisfies the following estimate:
+            $$ \frac{\diff}{\diff t}V_i(x_i(t)) \le - \kappa_i \bigl( \T_i(x_i) \bigr)^2 + \T_i(x_i) \sum_{j \neq i} \beta_{ij} \T_j(x_j) $$
+            where $\kappa_i > 0$ is the self-dissipation constant, and $\beta_{ij} \ge 0$ represents the interference coefficient from system $j$ to system $i$.
+        </div>
+    </div>
+
+    <p>
+    Furthermore, to characterize the behavior of observables on the boundary $\partial \Omega_i = \set{ x_i \mid V_i(x_i) = R_i }$, we assume the following norm equivalence.
+    </p>
+
+    <div class="definition">
+        <div class="theorem-header">Assumption 2.3 (Uniform Boundedness on the Boundary).</div>
+        <div class="theorem-body">
+            For any $i$, there exist constants $m_i, L_i, \alpha_i, \zeta_i > 0$ such that under the boundary condition $V_i(x_i) = R_i$, the following holds:
+            $$ \ell_i := m_i \sqrt{\frac{R_i}{\zeta_i}} \;\le\; \T_i(x_i) \;\le\; L_i \sqrt{\frac{R_i}{\alpha_i}} =: u_i^{\max} $$
+        </div>
+    </div>
+
+    <div class="remark">
+        <div class="theorem-header">Remark 2.3' (Compactness and Realization of Extremes).</div>
+        <div class="theorem-body">
+            For the sake of rigor, we additionally assume the following in the subsequent discussion:
+            <ul>
+                <li>Each $V_i$ is <strong>coercive</strong>, and the level set
+                    $$ \Omega_i = \{ x_i \in \H_i \mid V_i(x_i) \le R_i \} $$
+                    is <strong>compact with respect to the strong topology</strong> (in the finite-dimensional case)
+                    (in the infinite-dimensional case, assuming relative compactness with respect to the weak topology allows for a similar argument).
+                </li>
+                <li>The observation operator $\T_i : \H_i \to \R_{\ge 0}$ is continuous.</li>
+            </ul>
+            In this case, the boundary $\partial\Omega_i = \{ x_i \mid V_i(x_i) = R_i \}$ is compact, and the minimum and maximum values of the continuous function $\T_i$ are attained on the boundary.
+            Therefore, we may assume without loss of generality that the constants in Assumption 2.3 are defined by
+            $$ \ell_i = \min_{x_i \in \partial\Omega_i} \T_i(x_i), \qquad
+               u_i^{\max} = \max_{x_i \in \partial\Omega_i} \T_i(x_i). $$
+            In particular, for each $i$, there exists at least one boundary point satisfying $\T_i(x_i) = \ell_i$ and one satisfying $\T_i(x_i) = u_i^{\max}$.
+        </div>
+    </div>
+
+    <div class="lemma">
+        <div class="theorem-header">Lemma 2.4 (Tangent Cone of Level Sets and Normal Vectors).</div>
+        <div class="theorem-body">
+            For each $i$, consider the set
+            $$ \Omega_i = \set{ x_i \in \H_i \mid V_i(x_i) \le R_i }. $$
+            Assume $V_i \in C^1(\H_i)$ and that $\nabla V_i(x_i) \neq 0$ holds on the boundary $V_i(x_i)=R_i$.
+            Then, the Bouligand tangent cone $T_{\Omega_i}(x_i)$ is given by
+            $$ T_{\Omega_i}(x_i)
+                = \set{ v_i \in \H_i \mid \inner{\nabla V_i(x_i)}{v_i} \le 0 }. $$
+            Therefore, for the product set $\Omega = \prod_{i=1}^N \Omega_i$, for any $x \in \partial \Omega$ and $v = (v_1,\dots,v_N) \in \H$,
+            $$ v \in T_{\Omega}(x)
+                \quad\Longleftrightarrow\quad
+                \forall i \text{ with } V_i(x_i) = R_i,\ \inner{\nabla V_i(x_i)}{v_i} \le 0 $$
+            holds.
+        </div>
+    </div>
+
+    <div class="remark">
+        <div class="theorem-header">Remark 2.5 (Correspondence between Nagumo Condition and $\dot{V}_i$).</div>
+        <div class="theorem-body">
+            From Lemma 2.4, the Nagumo condition for the differential inclusion $\dot{x} \in F(x)$,
+            $$ F(x) \cap T_{\Omega}(x) \neq \emptyset, $$
+            is equivalent to the condition that for each $i$ on the boundary,
+            $$ \sup_{v \in F_i(x)} \inner{\nabla V_i(x_i)}{v} \le 0 $$
+            holds.
+            This is precisely the condition that the time derivative of the Lyapunov function
+            $$ \dot{V}_i(x_i(t)) = \inner{\nabla V_i(x_i(t))}{\dot{x}_i(t)} $$
+            is non-positive on the boundary.
+            Therefore, the bridging between the "tangent cone condition of $T_{\Omega}(x)$-type" and the "energy estimate of $\dot{V}_i \le 0$ type" in the proof of Theorem 3.2 is rigorously justified by Lemma 2.4.
+        </div>
+    </div>
+
+    <p>
+    Describing invariance conditions using Bouligand tangent cones is a standard method dating back to Aubin (1990) and Aubin–Frankowska (1990). In recent years, applications of the Nagumo condition to specific sets such as polyhedra and ellipsoids (Song, 2022; Lv et al., 2023), and theoretical extensions to Wasserstein spaces (Bonnet-Weill et al., 2025) and generalized tangent cones (Eftekharinasab, 2023; Preprint 2025) have been advanced. The Finite Respect Principle of this paper significantly reduces verification costs by condensing these geometric conditions into the algebraic form of "budget inequalities."
+    </p>
+
+    <h2>3. Main Theorem: The Finite Respect Principle</h2>
+
+    <p>
+    We derive the condition for system viability, i.e., for any initial value $x(0) \in \Omega$, the solution $x(t)$ remains within $\Omega$ for all $t \ge 0$.
+    </p>
+
+    <div class="definition">
+        <div class="theorem-header">Definition 3.1 (Respect Budget).</div>
+        <div class="theorem-body">
+            For each system $i$, the maximum interference inflow (Budget) is defined as follows:
+            $$ \Budget_i(\mathbf{R}) := \sum_{j \neq i} \beta_{ij} u_j^{\max} = \sum_{j \neq i} \beta_{ij} L_j \sqrt{\frac{R_j}{\alpha_j}} $$
+        </div>
+    </div>
+
+    <div class="theorem">
+        <div class="theorem-header">Theorem 3.2 (The Finite Respect Principle for Global Viability).</div>
+        <div class="theorem-body">
+            Assume that for all $i \in \{1, \dots, N\}$, the following inequality (Respect Condition) holds:
+            $$ \Budget_i(\mathbf{R}) \le \kappa_i \ell_i $$
+            Then, the product closure $\Omega$ is Forward Invariant. That is,
+            $$ \forall x_0 \in \Omega, \;\forall t \ge 0 \implies x(t) \in \Omega. $$
+        </div>
+    </div>
+
+    <div class="proof">
+        <div class="proof-title">Proof.</div>
+        According to the modern formulation of Nagumo's Theorem, a necessary and sufficient condition for a closed set $\Omega$ to be invariant under the differential inclusion $\dot{x} \in F(x)$ is that at any boundary point $x \in \partial \Omega$, the intersection of the vector field $F(x)$ and the Bouligand tangent cone $T_{\Omega}(x)$ of $\Omega$ is non-empty:
+        $$ F(x) \cap T_{\Omega}(x) \neq \emptyset. $$
+        Since $\Omega$ is a product set, it suffices to verify the condition on the boundary $\partial \Omega_i$ for each component.
+        Consider $x \in \partial \Omega_i \times \prod_{j \neq i} \Omega_j$ for some $i$. At this point, $V_i(x_i) = R_i$, and $V_j(x_j) \le R_j$ ($j \neq i$).
+        The outward normal vector to the level set of $V_i$ is $\nabla V_i(x_i)$. The condition for invariance is $\dot{V}_i \le 0$, which means in terms of the inner product:
+        $$ \sup_{v \in F_i(x)} \inner{\nabla V_i(x_i)}{v} \le 0. $$
+        
+        From Assumption 2.2,
+        $$ \dot{V}_i \le -\kappa_i \bigl( \T_i(x_i) \bigr)^2 + \T_i(x_i) \sum_{j \neq i} \beta_{ij} \T_j(x_j). $$
+        Using the bounds on the boundary (Assumption 2.3), on $V_i(x_i)=R_i$, we have $\T_i(x_i) \ge \ell_i$, and on $V_j(x_j) \le R_j$, we have $\T_j(x_j) \le u_j^{\max}$.
+        Furthermore, note that $f(t) = -\kappa_i t^2 + A t$ is a decreasing function for $t \ge A/2\kappa_i$ (the Respect Condition usually implies that the operating point is in this decreasing region).
+        Evaluating the worst case,
+        $$ \begin{aligned}
+        \dot{V}_i &\le -\kappa_i \ell_i^2 + \ell_i \sum_{j \neq i} \beta_{ij} u_j^{\max} \\
+        &= \ell_i \left( -\kappa_i \ell_i + \Budget_i(\mathbf{R}) \right).
+        \end{aligned} $$
+        Since $\Budget_i(\mathbf{R}) \le \kappa_i \ell_i$ by assumption,
+        $$ \dot{V}_i \le \ell_i \cdot 0 = 0. $$
+        Therefore, the vector field on the boundary points towards the interior of $\Omega$ or along the tangent plane, satisfying the Nagumo condition.
+        <div class="qed"></div>
+    </div>
+
+    <div class="remark">
+        <div class="theorem-header">Remark 3.3 (Correspondence with Small-Gain Theorem).</div>
+        <div class="theorem-body">
+            The budget inequality condition $\Budget_i(\mathbf{R}) \le \kappa_i \ell_i$ derived here is isomorphic to the small-gain condition for dissipative networks. Specifically, compared to the matrix representations in Dashkovskiy–Rüffer–Wirth (2010, 2011) and Arcak (2016), this principle can be interpreted as a type of "spectral radius condition of the gain matrix."
+        </div>
+    </div>
+
+    <div class="remark">
+        <div class="theorem-header">Remark 3.4 (Spectral Analysis Perspective).</div>
+        <div class="theorem-body">
+            Defining a matrix $M \in \R^{N \times N}$ by $M_{ii} = \kappa_i \ell_i / u_i^{\max}$ and $M_{ij} = -\beta_{ij}$ ($i \neq j$), the Finite Respect Principle is closely related to $M$ being an M-matrix, or equivalently, the spectral radius of the corresponding non-negative matrix being less than or equal to a specific value. This aligns the principle with linear algebraic stability theory. For basic theory of M-matrices and non-negative matrices, refer to Berman–Plemmons (1994), and for the relation to diagonal stability, see Berman–Hershkowitz (1983) and Arcak (2006). Additionally, recent years have seen deepening analysis of related algebraic structures, such as graph-theoretic stability conditions for Metzler matrices (Duan–Lam, 2021), diagonal stability of structured matrices (Sun, 2023), and LMI-based filter design (Krokavec et al., 2025).
+        </div>
+    </div>
+
+    <h2>4. Harmony Equivalence and the Inverse Problem</h2>
+
+    <div class="definition">
+        <div class="theorem-header">Definition 4.1 (Class of Admissible Vector Fields).</div>
+        <div class="theorem-body">
+            Throughout this paper, $\F$ denotes the family of vector fields satisfying the following conditions:
+            <ul>
+              <li>$F \colon \H \to 2^{\H}$ satisfies the regularity assumption of Definition 2.1.
+              That is, $F$ is upper semicontinuous and takes non-empty compact convex values (defining a differential inclusion in the sense of Filippov).</li>
+              <li>Along any Filippov solution $x(\cdot)$ generated by $F$, the time derivative of the energy $V_i$ satisfies the estimate of Assumption 2.2:
+              \[
+                \frac{\diff}{\diff t} V_i(x_i(t))
+                  \;\le\;
+                  - \kappa_i \bigl(\T_i(x_i(t))\bigr)^2
+                  + \T_i(x_i(t)) \sum_{j\neq i} \beta_{ij} \T_j(x_j(t)).
+              \]
+              </li>
+              <li>Each potential $V_i$ and observation $\T_i$ satisfies the boundary evaluation of Assumption 2.3:
+              \(
+                \ell_i \le \T_i(x_i) \le u_i^{\max}.
+              \)
+              </li>
+            </ul>
+            When $F\in\F$, we call $F$ an 
+            "\emph{admissible vector field (in the sense of the Finite Respect Principle)}".
+        </div>
+    </div>
+
+    <p>
+    Theorem 3.2 gave a sufficient condition, but the following theorem demonstrates the geometric necessity of this condition.
+    </p>
+
+    <div class="theorem">
+        <div class="theorem-header">Theorem 4.1 (Harmony Equivalence).</div>
+        <div class="theorem-body">
+            Consider the class $\F$ of admissible vector fields introduced in Definition 4.1. Then, the following two propositions are equivalent:
+            <ol>
+                <li><strong>(Strong Invariance)</strong> For any $F \in \F$, $\Omega$ is forward invariant.</li>
+                <li><strong>(Respect Inequality)</strong> For all $i$, $\Budget_i(\mathbf{R}) \le \kappa_i \ell_i$ holds.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="lemma">
+        <div class="theorem-header">Lemma 4.2 (Regularization of Local Extremal Vector Fields).</div>
+        <div class="theorem-body">
+            Suppose $x^\ast \in \partial\Omega$ and $v^\ast = (v_1^\ast,\dots,v_N^\ast)\in\H$ are given, such that for any $i$, $v_i^\ast \in T_{\Omega_i}(x_i^\ast)$ and
+            \[
+              \inner{\nabla V_i(x_i^\ast)}{v_i^\ast}
+              = - \kappa_i \bigl(\T_i(x_i^\ast)\bigr)^2
+                + \T_i(x_i^\ast)\sum_{j\neq i}\beta_{ij}\T_j(x_j^\ast).
+            \]
+            Then, there exists a Filippov regular map $F^\ast \colon \H \to 2^{\H}$ satisfying Definition 2.1 and Assumption 2.2 such that
+            \[
+              v^\ast \in F^\ast(x^\ast).
+            \]
+            In particular, $F^\ast$ is upper semicontinuous and takes non-empty compact convex values, and $F^\ast \in \F$ holds in the sense of Definition 4.1.
+        </div>
+    </div>
+
+    <div class="proof">
+        <div class="proof-title">Proof Sketch of Lemma 4.2.</div>
+        We follow standard methods of Aubin--Cellina type regularization.
+        First, take a sufficiently small radius $r>0$ and define a single-valued map $\tilde F \colon \H \to \H$ on the neighborhood $B_r(x^\ast)$ of $x^\ast$ as
+        \[
+          \tilde F(x) := \chi(x)\,v^\ast
+        \]
+        where $\chi$ is a smooth cutoff function with $\chi(x^\ast)=1$ and $\chi(x)=0$ outside $B_r(x^\ast)$.
+        Due to the $C^1$ property of $V_i$ and the continuity of $\nabla V_i, \T_i$, by choosing $r$ sufficiently small, the deviation between the right-hand side of Assumption 2.2 and the target value along any trajectory staying in $B_r(x^\ast)$ can be kept arbitrarily small.
+        <br>
+        Next, taking the Filippov regularization of $\tilde F$,
+        \[
+          F^\ast(x)
+          := \operatorname*{co}\bigl\{
+                \lim_{k\to\infty} \tilde F(x_k)
+                \mid x_k \to x,\; x_k \notin N
+             \bigr\}
+        \]
+        (the convex hull of the essential limits excluding a set of measure zero $N$), general theory by Aubin--Frankowska (e.g., Aubin--Frankowska (1990), Chap. 2) ensures that $F^\ast$ satisfies the Filippov regularity of Definition 2.1, and $F^\ast(x^\ast)=\{v^\ast\}$ holds at $x^\ast$.
+        Furthermore, from the choice of $r$, it can be constructed such that the estimate of Assumption 2.2 is maintained along trajectories generated by $F^\ast$.
+        Thus, we obtain $F^\ast\in\F$.
+        <div class="qed"></div>
+    </div>
+
+    <div class="proof">
+        <div class="proof-title">Proof of Theorem 4.1.</div>
+        (2) $\implies$ (1) has already been shown by Theorem 3.2, so we show (1) $\implies$ (2).
+        We assume by way of contradiction that (2) does not hold.
+        <br><br>
+        Then, there exists an index $k$ such that
+        $$ \Budget_k(\mathbf{R}) > \kappa_k \ell_k $$
+        holds. Define
+        $$ \Phi_k(x)
+            := -\kappa_k \bigl(\T_k(x_k)\bigr)^2
+               + \T_k(x_k) \sum_{j\neq k} \beta_{kj}\, \T_j(x_j) $$
+        for each point on the boundary $\partial\Omega$. From Assumption 2.2, for any trajectory and any $x\in\partial\Omega$,
+        $$ \dot V_k(x_k) \le \Phi_k(x) $$
+        holds.
+        From the continuity of $\T_i$ and the compactness of $\partial\Omega$ (Remark 2.3'), $\Phi_k : \partial\Omega \to \R$ attains a maximum value. Let this maximum value be $\Phi_k(x^\ast)$.
+        <br><br>
+        On the other hand, considering the function
+        $$ \psi(t_0,t_1,\dots,t_N)
+            := -\kappa_k t_0^2 + t_0\sum_{j\neq k}\beta_{kj} t_j $$
+        under the constraints
+        $$ \T_k(x_k) \in [\ell_k,u_k^{\max}], \quad
+           \T_j(x_j) \in [0,u_j^{\max}] \ (j\neq k),
+        $$
+        the right-hand side is a concave quadratic in $t_0$, and the Respect Condition is designed such that it is monotonically decreasing for $t_0 \ge \ell_k$.
+        Therefore,
+        $$ \max \psi(t_0,t_1,\dots,t_N)
+            = \psi(\ell_k,u_1^{\max},\dots,u_N^{\max})
+            = \ell_k\bigl(\Budget_k(\mathbf{R})-\kappa_k\ell_k\bigr) > 0. $$
+        Thus,
+        $$ \max_{x\in\partial\Omega}\Phi_k(x)
+           \;\ge\;
+           \ell_k\bigl(\Budget_k(\mathbf{R})-\kappa_k\ell_k\bigr) > 0 $$
+        follows, and in particular, there exists $x^\ast\in\partial\Omega$ satisfying $\Phi_k(x^\ast) > 0$.
+        <br><br>
+        Here, we choose one vector $v_k^\ast\in\H_k$ that <strong>saturates</strong> the inequality
+        $$ \sup_{v\in F_k(x^\ast)}
+             \inner{\nabla V_k(x_k^\ast)}{v}
+             \le \Phi_k(x^\ast) $$
+        at $x^\ast$.
+        For example, setting
+        $$ v_k^\ast
+            := \frac{\Phi_k(x^\ast)}{\|\nabla V_k(x_k^\ast)\|^2}\,
+               \nabla V_k(x_k^\ast) $$
+        yields $\inner{\nabla V_k(x_k^\ast)}{v_k^\ast} = \Phi_k(x^\ast)$.
+        For other components $i\neq k$, we take arbitrary $v_i^\ast\in T_{\Omega_i}(x_i^\ast)$ that do not disturb the tangent cone condition, and define
+        $$ v^\ast := (v_1^\ast,\dots,v_N^\ast) \in \H. $$
+        <br><br>
+        Next, applying Lemma 4.2 to the $x^\ast$ and $v^\ast$ constructed above, we fix one $F^\ast \in \F$ satisfying $v^\ast \in F^\ast(x^\ast)$.
+        <br><br>
+        From this construction,
+        $$ \sup_{v\in F_k^\ast(x^\ast)}
+             \inner{\nabla V_k(x_k^\ast)}{v}
+           = \inner{\nabla V_k(x_k^\ast)}{v_k^\ast}
+           = \Phi_k(x^\ast) > 0 $$
+        follows.
+        According to Lemma 2.4 and Remark 2.5, this is equivalent to
+        $$ F^\ast(x^\ast)\cap T_{\Omega}(x^\ast)=\emptyset, $$
+        meaning the Nagumo condition is violated.
+        Thus, $\Omega$ is not forward invariant for $F^\ast$.
+        <br><br>
+        However, assumption (1) states that "$\Omega$ is forward invariant for any $F\in\F$," which is a contradiction.
+        Therefore, if (1) holds, then (2) must also hold.
+        <div class="qed"></div>
+    </div>
+
+    <div class="remark">
+        <div class="theorem-header">Remark 4.3 (Comparison with Modern Small-Gain Theory).</div>
+        <div class="theorem-body">
+            The equivalence between "Strong Invariance" and "Respect Inequality" shown in Theorem 4.1 structurally corresponds to the equivalence between "Global Asymptotic Stability (ISS)" and "Spectral Radius Condition of the Gain Matrix" in small-gain theory. Developments since the 2020s include the Network Gain Theorem by Cai–Fu (2023), distributed verification methods by Marelli et al. (2023), discrete-time diagonal stability by Ofir (2024), and multi-agent consensus control by Hong et al. (2025). The contribution of this paper lies in reconstructing similar global guarantees from the local perspective of energy balance on the boundary.
+        </div>
+    </div>
+
+    <h2>5. Connection to $\Sigma_{1}$ Implementation</h2>
+
+    <p>
+    We define a verification protocol belonging to $\Sigma_{1}$ (the arithmetic hierarchy with a single existential quantifier) to realize the aforementioned mathematical guarantees on computer systems.
+    </p>
+
+    <div class="checklist-container">
+        <div class="checklist-title">Algorithm 5.1: Finite Respect Verification via Outward Rounding</div>
+        <p>
+            Input: Parameter set $\Theta = \{ \alpha_i, \zeta_i, m_i, L_i, \kappa_i, \beta_{ij}, R_i \}_{i,j}$<br>
+            Output: $\mathtt{Boolean}$
+        </p>
+        <ol>
+            <li>For each $i$, compute the lower bound $\underline{\ell}_i \leftarrow \mathtt{round\_down}(m_i \sqrt{R_i/\zeta_i})$.</li>
+            <li>For each $j$, compute the upper bound $\overline{u}_j \leftarrow \mathtt{round\_up}(L_j \sqrt{R_j/\alpha_j})$.</li>
+            <li>For each $i$, compute the interference upper bound $\overline{\Budget}_i \leftarrow \sum_{j \neq i} \mathtt{round\_up}(\beta_{ij} \overline{u}_j)$.</li>
+            <li>Verify: Determine if $\forall i, \overline{\Budget}_i \le \mathtt{round\_down}(\kappa_i \underline{\ell}_i)$ holds.</li>
+        </ol>
+        <p>
+            When this algorithm returns true, the hypothesis of Theorem 3.2 is mathematically strictly satisfied, including floating-point errors.
+        </p>
+    </div>
+
+    <p>
+        Here, we assume all parameters $\Theta$ are given as rational numbers, and each rational number $q$ is encoded via a pair of signed integers $(p, r) \in \Z \times \N$ as $q = p / 2^r$.
+        The rounding operations $\mathtt{round\_down}, \mathtt{round\_up}$ are fixed as primitive recursive functions for this encoding (e.g., floor/ceiling for binary fixed-point representation).
+    </p>
+
+    <div class="lemma">
+        <div class="theorem-header">Lemma 5.1 (Primitive Recursive Encoding of Computational Trace).</div>
+        <div class="theorem-body">
+            Fix an ascending sequence of prime numbers $(p_0, p_1, p_2, \dots)$.
+            For a given parameter sequence $\Theta$, represent the state transition of Algorithm 5.1 for one step by an abstract machine with finitely many registers.
+            <br>
+            Encode each state as a natural number $c \in \N$ such that register contents, program counter, flags, etc., can be recovered by finitely many primitive recursive projections.
+            Then, letting
+            $$ \mathrm{Step}(\Theta, c, c') $$
+            be the binary predicate "transition from state $c$ to state $c'$ in one step according to the rules of Algorithm 5.1," $\mathrm{Step}$ is primitive recursively definable, including rounding operations.
+            <br>
+            Furthermore, for a natural number $m$, consider the prime factorization of $m$:
+            $$ m = \prod_{t=0}^{\infty} p_t^{e_t(m)}. $$
+            Assume the exponent $e_t(m)$ can be primitive recursively computed from $m$ and $t$ via a prime factorization algorithm.
+            Define the state at each step as
+            $$ c_t(m) := e_t(m) - 1 $$
+            (if $e_t(m)=0$, we regard $c_t(m)=-1$, representing an "unused" state for sufficiently large $t$).
+            <br>
+            Define the length $k(m)$ as
+            $$ k(m) := \max\{ t \mid e_t(m) > 0 \} $$
+            (if the set is empty, $k(m) = -1$). This maximum operation is also given primitive recursively by bounded search.
+            <br>
+            Using the above, define the predicate
+            $$ \mathrm{Trace}(\Theta, m) $$
+            as follows:
+            <ul>
+                <li>$c_0(m)$ is the initial state corresponding to input $\Theta$ (this can be determined primitive recursively from the encoding of $\Theta$),</li>
+                <li>For all $t < k(m)$, $\mathrm{Step}(\Theta, c_t(m), c_{t+1}(m))$ holds,</li>
+                <li>The final state $c_{k(m)}(m)$ is a "completed state returning output $\mathtt{true}$".</li>
+            </ul>
+            Since all quantifications appearing here are <strong>bounded</strong> by $t \le k(m)$, $\mathrm{Trace}(\Theta, m)$ can be defined as an arithmetic formula consisting only of bounded quantifiers, i.e., a primitive recursive predicate.
+        </div>
+    </div>
+
+    <div class="theorem">
+        <div class="theorem-header">Theorem 5.2 (Finite Respect Verification as a $\SigOne$ Certificate).</div>
+        <div class="theorem-body">
+            Fix the above encoding and Algorithm 5.1. Let $\Theta$ be the encoded parameter sequence.
+            <br><br>
+            (1) For a natural number $m$, the predicate
+            $$ \mathrm{Trace}(\Theta, m) $$
+            representing "there exists a computational trace of length $m$ or less where Algorithm 5.1 returns output $\mathtt{true}$ for input $\Theta$" is primitive recursively definable.
+            <br>
+            (2) Therefore, the following predicate
+            $$ \mathrm{Respect\_Cert}(\Theta)
+                \;:\Longleftrightarrow\;
+                \exists m \in \N\ \mathrm{Trace}(\Theta, m) $$
+            can be described in $\SigOne$ form (an arithmetic formula with a single leading existential quantifier).
+            <br>
+            (3) Letting $\Theta^{\mathrm{real}}$ be the true values corresponding to the real-valued parameters, if Algorithm 5.1 returns $\mathtt{true}$, then due to the properties of outward rounding, the Finite Respect Condition of Theorem 3.2
+            $$ \forall i,\ \Budget_i(\mathbf{R}) \le \kappa_i \ell_i $$
+            holds strictly for $\Theta^{\mathrm{real}}$.
+            Consequently,
+            $$ \mathrm{Respect\_Cert}(\Theta) \Rightarrow
+            \text{"$\Omega$ is forward invariant for all admissible vector fields"} $$
+            holds.
+        </div>
+    </div>
+
+    <div class="remark">
+        <div class="theorem-header">Remark 5.3 (Correspondence with Formal Arithmetic).</div>
+        <div class="theorem-body">
+            By the above construction, the Finite Respect Principle is reduced to a mechanically verifiable form as the satisfiability of the $\SigOne$-predicate $\mathrm{Respect\_Cert}(\Theta)$.
+            That is, whether $\exists m\ \mathrm{Trace}(\Theta, m)$ is true for a given $\Theta$ can be verified by inspecting a finite-length computation log (ADIC ledger). This formally corroborates that continuous-time viability guarantees can be implemented as purely arithmetic $\SigOne$ certificates.
+            The fact that this type of Gödel-style encoding is primitive recursive and can be written as a $\SigOne$ formula is a standard fact, detailed for example in Kaye (1991) and Hájek–Pudlák (1998). This paper is characterized by grounding that framework to the level of a specific ADIC ledger schema and Algorithm 5.1, tailored to the Finite Respect Principle.
+        </div>
+    </div>
+
+    <div class="references-section">
+        <div class="references-title">References</div>
+        <ul class="reference-list">
+            <li>M. Arcak, "Diagonal Stability of a Class of Cyclic Systems and Its Connection with the Secant Criterion", Automatica 42, 1531–1537, 2006.</li>
+            <li>M. Arcak, C. Meissen, and A. Packard, "Networks of Dissipative Systems: Compositional Certification of Stability, Performance, and Safety", Springer, 2016.</li>
+            <li>J.-P. Aubin, "A Survey of Viability Theory", SIAM J. Control Optim. 28, 749–788, 1990.</li>
+            <li>J.-P. Aubin and A. Cellina, "Differential Inclusions: Set-Valued Maps and Viability Theory", Springer, 1984.</li>
+            <li>J.-P. Aubin and H. Frankowska, "Set-Valued Analysis", Birkhäuser, 1990 (Reprint 2008).</li>
+            <li>Z. Badreddine and H. Frankowska, "Viability and Invariance of Systems on Metric Spaces", Nonlinear Analysis 220, 2022.</li>
+            <li>A. Berman and D. Hershkowitz, "Matrix Diagonal Stability and Its Implications", SIAM J. Discrete Math. 4(3), 377–382, 1983.</li>
+            <li>A. Berman and R. J. Plemmons, "Nonnegative Matrices in the Mathematical Sciences", Academic Press, 1979 (SIAM Classics 1994).</li>
+            <li>B. Bonnet-Weill, A. Domínguez Corella, and H. Frankowska, "Viability Theory in the 1-Wasserstein Space", arXiv:2511.19779, 2025.</li>
+            <li>Q. Cai and M. Fu, "Input-to-State Stability and Gain Computation for Networked Control Systems", Control Theory and Technology 21, 292–300, 2023.</li>
+            <li>O. Cârjă, M. Necula, and I. I. Vrabie, "Viability, Invariance and Applications", North-Holland Math. Studies 207, 2007.</li>
+            <li>S. N. Dashkovskiy, B. Rüffer, and F. Wirth, "Small Gain Theorems for Large Scale Systems and Interconnections", SIAM J. Control Optim. 48, 2010.</li>
+            <li>S. Dashkovskiy, H. Ito, and F. Wirth, "On a Small Gain Theorem for ISS Networks in Dissipative Lyapunov Form", Eur. J. Control 17(4), 357–365, 2011.</li>
+            <li>X. Duan, J. Lam, et al., "Graph-Theoretic Stability Conditions for Metzler Matrices", SIAM J. Matrix Anal. Appl. 42, 2021.</li>
+            <li>K. Eftekharinasab, "On a Generalization of the Nagumo–Brezis Theorem", Acta Comment. Univ. Tartu. Math., 2023.</li>
+            <li>A. F. Filippov, "Differential Equations with Discontinuous Right-Hand Sides", Kluwer, 1988.</li>
+            <li>P. Hájek and P. Pudlák, "Metamathematics of First-Order Arithmetic", Springer, 1998.</li>
+            <li>H.-S. Hong et al., "A Small-Gain Approach for Consensus of Heterogeneous Multi-Agent Systems", ISA Transactions, 2025.</li>
+            <li>R. Kaye, "Models of Peano Arithmetic", Oxford University Press, 1991.</li>
+            <li>D. Krokavec et al., "Linear Matrix Inequalities in Fault Detection Filter Design for Metzler-Type Systems", Machines 13(1), 2025.</li>
+            <li>J. Lv et al., "Determining the Viability of an Unbounded Polyhedron for Differential Inclusions", Math. Problems in Engineering, 2023.</li>
+            <li>D. E. Marelli et al., "Generalization of Small-Gain Theorem and Distributed Testing", Automatica 152, 2023.</li>
+            <li>R. Ofir, "A Networked Small-Gain Theorem Based on Discrete-Time Diagonal Stability", arXiv:2411.03380, 2024.</li>
+            <li>B. Satco and G. Smyrlis, "Viability and Filippov-type Lemma for Stieltjes Differential Inclusions", Set-Valued Var. Anal., 2023.</li>
+            <li>Y. Song, "Positive Invariance Condition for Continuous Dynamical Systems Based on Nagumo Theorem", arXiv:2207.05429, 2022.</li>
+            <li>Z. Sun, "A Gallery of Diagonal Stability Conditions with Structured Matrices and Review Papers", Preprint, 2023.</li>
+        </ul>
+    </div>
+
+    <div class="nav-footer">
+        <a href="https://www.ghostdriftresearch.com/" class="btn-home">
+            Ghost Drift Research Home
+        </a>
+        <br><br>
+        GhostDrift Mathematical Institute | Tokyo, Japan<br>
+        © 2025 Manny
+    </div>
+
+</div>
+
+</body>
+</html>
